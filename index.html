@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yihong — Product designer for complex systems</title>
+  <meta name="description" content="Senior product designer in London. I design for complex systems and the experts who run them — storage infrastructure, observability and AI-native workflows.">
+  <meta property="og:title" content="Yihong — Product designer for complex systems">
+  <meta property="og:description" content="Storage infrastructure, observability and AI-native design workflows. London.">
+  <meta name="theme-color" content="#f3f1ec">
+  <script>try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>try{var m=location.hash.match(/^#unlock=([\w-]+)$/);if(m){localStorage.setItem("site-key:yihong-portfolio-site/v1",m[1]);history.replaceState(null,"",location.pathname+location.search)}}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Yihong, home"><span class="brand-mark" aria-hidden="true"></span>Yihong</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#ai" class="hide-sm">AI practice</a>
+      <a href="about.html">About</a>
+      <a href="#" aria-disabled="true">Résumé</a>
+    </nav>
+    <div class="nav-meta">
+      <button class="theme-btn" type="button" aria-label="Toggle theme">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="hero-kicker">Senior Product Designer at VMware by Broadcom · London · Open to Senior and Staff IC roles</p>
+      <h1>I design for <em>complex systems</em> and the experts who run them.</h1>
+
+      <dl class="hero-facts">
+        <div><dt>vSAN, end to end</dt><dd>Configuration, performance, capacity, health and troubleshooting for VMware’s enterprise storage platform.</dd></div>
+        <div><dt>Four products, one experience</dt><dd>vSphere Client, VCF Operations, VCF Automation and SDDC Manager.</dd></div>
+        <div><dt>Four engineering sites</dt><dd>Aligning PM and engineering in Palo Alto, Bangalore, Sofia and Shanghai.</dd></div>
+        <div><dt>AI ambassador</dt><dd>I build the AI tools and workflows my design team works with, and champion its adoption across the org.</dd></div>
+      </dl>
+
+      <div class="distill" aria-hidden="true">
+        <canvas id="distill"></canvas>
+        <div class="distill-out">
+          <div class="big">412&nbsp;TB</div>
+          <div class="mono">Effective capacity</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SELECTED WORK ============ -->
+  <section class="section work" id="work">
+    <div class="wrap">
+      <h2 class="work-title">Selected work</h2>
+
+      <!-- 01 vSAN Health: flagship, full width -->
+      <article class="case case-feature rv">
+        <a class="stage stage-health" href="work/vsan-health.html" aria-label="vSAN Health case study">
+          <div class="ui ui-lg">
+            <div class="ui-bar"><i></i><i></i><i></i><span>vSAN cluster prod-east · Health</span></div>
+            <div class="health">
+              <div class="health-list">
+                <div class="h-item"><span class="sd ok"></span>Network</div>
+                <div class="h-item sel"><span class="sd crit"></span>Disk balance</div>
+                <div class="h-item"><span class="sd warn"></span>Data integrity</div>
+                <div class="h-item"><span class="sd ok"></span>Cluster</div>
+                <div class="h-item"><span class="sd ok"></span>Capacity</div>
+                <div class="h-item"><span class="sd warn"></span>Hardware compatibility</div>
+                <div class="h-item"><span class="sd ok"></span>Performance service</div>
+              </div>
+              <div class="health-detail">
+                <div class="hd-title">Disk balance <span class="hd-sev">Critical</span></div>
+                <div class="hd-meta">3 of 24 disks above threshold · detected 12 min ago</div>
+                <div class="hd-bars">
+                  <span style="--v:.92" class="hot"></span><span style="--v:.88" class="hot"></span><span style="--v:.85" class="hot"></span><span style="--v:.52"></span><span style="--v:.48"></span><span style="--v:.55"></span><span style="--v:.44"></span><span style="--v:.5"></span><span style="--v:.47"></span><span style="--v:.53"></span>
+                </div>
+                <div class="fix">
+                  <span class="fix-k">Recommended fix</span>
+                  <span>Rebalance 3 disks on host esx-04</span>
+                  <span class="why">Why: variance 38% &gt; 30%</span>
+                  <div class="fix-actions"><span class="btn-s pri">Apply</span><span class="btn-s">Review</span><span class="btn-s">Dismiss</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </a>
+        <div class="case-body">
+          <h3><a href="work/vsan-health.html">vSAN Health</a></h3>
+          <div>
+            <p class="lede">Three teams were each fixing a piece of vSAN troubleshooting. I showed them it was one problem, let customers set the order, and designed a health score that explains itself, with fixes inside the product.</p>
+            <p class="facts">Design lead, mentoring 1 designer · vSphere Client and VCF Operations · Shipped in vSAN 8.0 · 4.9 / 5 from customers</p>
+            <a class="cta" href="work/vsan-health.html">Read case <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+
+      <div class="case-pair">
+        <!-- 02 Effective Capacity -->
+        <article class="case rv">
+          <a class="stage stage-cap" href="work/effective-capacity.html" data-loop aria-label="Effective Capacity case study">
+            <div class="ui">
+              <div class="ui-bar"><i></i><i></i><i></i><span>Capacity</span></div>
+              <div class="cap">
+                <div class="cap-head">
+                  <div class="cap-num">412<small>TB usable</small></div>
+                  <span class="cap-ratio">2.4× data savings</span>
+                </div>
+                <div class="cap-bar"><i class="used"></i><i class="free"></i><i class="ovh"></i></div>
+                <div class="cap-legend"><span><i style="background:var(--ink)"></i>Used</span><span><i style="background:var(--line-2)"></i>Free</span></div>
+                <div class="cap-rows">
+                  <div class="cap-row x"><span>Operations reserve</span><b>38 TB</b></div>
+                  <div class="cap-row x"><span>Host rebuild reserve</span><b>51 TB</b></div>
+                  <div class="cap-row"><span>VM “db-prod-01”</span><b>100 GB</b></div>
+                </div>
+              </div>
+            </div>
+          </a>
+          <div class="case-body">
+            <h3>Effective Capacity</h3>
+            <p class="lede">vSAN showed raw storage and left the overhead math to admins. I turned it into one number they can act on, then made it explain itself.</p>
+            <p class="facts">Lead designer · Default view in VCF 9.1 · 14 versions explored in code</p>
+            <a class="cta ghost" href="work/effective-capacity.html">Read case <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <!-- 03 Desired State -->
+        <article class="case rv">
+          <a class="stage stage-ds" href="#" aria-label="Desired State case study">
+            <div class="ui">
+              <div class="ui-bar"><i></i><i></i><i></i><span>cluster.yaml ⇄ form</span></div>
+              <div class="ds">
+<pre><span class="k">cluster</span>:
+  <span class="k">name</span>: <span class="s">"prod-east"</span>
+  <span class="k">hosts</span>: 8
+<span class="hl">  <span class="k">storage</span>:
+    <span class="k">policy</span>: <span class="s">"RAID-6"</span></span>    <span class="k">dedup</span>: true
+  <span class="k">network</span>:
+    <span class="k">mtu</span>: 9000</pre>
+                <div class="ds-form">
+                  <div class="field"><label>Cluster name</label><div class="in">prod-east</div></div>
+                  <div class="field"><label>Storage policy</label><div class="in hl">RAID-6 (FTT=2)</div></div>
+                  <div class="field"><label>Deduplication</label><div class="in">On</div></div>
+                  <span class="agent">◆ Agent edited · review</span>
+                </div>
+              </div>
+            </div>
+          </a>
+          <div class="case-body">
+            <h3>Desired State</h3>
+            <p class="lede">One declarative config, two readers: a design system that makes any schema legible to people, and safe for agents.</p>
+            <p class="facts"><span class="tbd">role · release</span></p>
+            <a class="cta ghost" href="#">Read case <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AI PRACTICE ============ -->
+  <section class="section" id="ai">
+    <div class="wrap">
+      <div class="band rv">
+        <div class="sec-head">
+          <h2>I build the tools my team <em>designs with</em>.</h2>
+        </div>
+        <div class="tools">
+          <a class="tool feature" href="work/ux-toolbar.html">
+            <div>
+              <span class="tool-k">UX Toolbar</span>
+              <h4 style="margin-top:12px">Annotations that live inside the prototype — written by people and by agents.</h4>
+              <p style="margin-top:14px">Version switching that keeps your place, component-anchored notes, and an authoring spec any coding agent can follow.</p>
+            </div>
+            <div class="ui" aria-hidden="true">
+              <div class="ui-bar"><i></i><i></i><i></i><span class="mono">Prototype</span></div>
+              <div class="ver"><span>v11</span><span class="on">v12</span><span>v13</span></div>
+              <div class="proto-body">
+                <div class="proto-side"><div class="skel"></div><div class="skel" style="width:70%"></div><div class="skel" style="width:80%"></div><div class="skel" style="width:60%"></div></div>
+                <div class="proto-main"><div class="skel" style="height:14px;width:50%"></div><div class="skel" style="height:60px"></div><div class="skel" style="height:60px;width:80%"></div></div>
+              </div>
+              <span class="pin" style="left:44%;top:46%">1</span>
+              <div class="note" style="left:52%;top:30%"><b>Agent · draft</b>Default policy inherits from the cluster; override is per VM.</div>
+              <span class="pin" style="left:22%;top:72%">2</span>
+            </div>
+          </a>
+          <div class="tool"><span class="tool-k">Design with source code</span><h4>Prototypes on the real stack</h4><p>Designers ship interactive prototypes on the product’s own components, with AI pair-building.</p></div>
+          <div class="tool"><span class="tool-k">Version control</span><h4>Design history you can diff</h4><p>Every iteration kept, compared and linked to the decision that produced it.</p></div>
+          <div class="tool"><span class="tool-k">Handoff hub</span><h4>One place for the whole team</h4><p>All designers’ prototypes in one shared platform for stakeholders and engineering.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW I WORK ============ -->
+  <section class="section" id="principles">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>How I work</h2>
+      </div>
+      <div class="principles">
+        <div class="principle rv"><h4>Find the one number</h4><p>Complex systems produce a hundred signals. My job is to find the one an expert actually decides on — and remove the rest.</p></div>
+        <div class="principle rv"><h4>Design in the real material</h4><p>I prototype in code, on real data shapes, so edge cases surface before engineering finds them.</p></div>
+        <div class="principle rv"><h4>Trust is a design surface</h4><p>When a system recommends, it must explain why, show what it will change, and let the expert say no.</p></div>
+        <div class="principle rv"><h4>Make the team faster</h4><p>The best leverage is a tool or pattern that improves everyone else’s work — not another screen.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OTHER WORK ============ -->
+  <section class="section" id="more">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>More work</h2>
+      </div>
+      <table class="index">
+        <tbody>
+          <tr><td class="t">Performance Insights</td><td class="d">Analysis paths for performance experts in VCF Operations</td><td class="g">Data viz</td><td class="a">→</td></tr>
+          <tr><td class="t">File Service</td><td class="d">File shares across vSphere and VCF Automation, including the Lite edition</td><td class="g">Cross-platform</td><td class="a">→</td></tr>
+          <tr><td class="t">Datastore Migration</td><td class="d">Cross-zone volume migration in batches, with destination prechecks</td><td class="g">Workflow</td><td class="a">→</td></tr>
+          <tr><td class="t">Volume Attribute Class</td><td class="d">Changing volume attribute classes for block storage and VM Service</td><td class="g">Platform</td><td class="a">→</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="contact">
+  <div class="wrap">
+    <h2><a href="#">Let’s talk<span style="color:var(--accent)" aria-hidden="true">.</span></a></h2>
+    <div class="footer-grid">
+      <div><span class="muted">Email</span><a href="#"><span class="tbd">email</span></a></div>
+      <div><span class="muted">Elsewhere</span><a href="#">LinkedIn</a><a href="#">GitHub</a></div>
+      <div><span class="muted">Résumé</span><a href="#">PDF · <span class="tbd">size</span></a></div>
+      <div><span class="muted">Built</span><span>Hand-coded with AI pair-building</span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>
