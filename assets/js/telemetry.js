@@ -6,6 +6,8 @@
  * Setup: paste the project API key below. Empty key = nothing loads.
  * Never sends from localhost. Local test without a key: add ?telemetry=debug (logs to console only).
  * Owner opt-out on this browser: open any page with ?notrack (undo with ?track).
+ * Claude's own browser pane never sends. Every event carries traffic_type (human | automated)
+ * and, for visits sent from an AI assistant's answer, ai_referrer (chatgpt.com, perplexity.ai...).
  */
 (function () {
   if (window.__yhTelemetry) return;   // the case-page gate may load this twice
@@ -24,6 +26,20 @@
     if (q.has("track")) localStorage.removeItem("yh-notrack");
     if (localStorage.getItem("yh-notrack") === "1") { if (debug) console.info("[telemetry] owner opt-out"); return; }
   } catch (e) {}
+
+  // Claude's own browser (the desktop app's pane, UA "Claude/<ver>") is Yihong or Claude checking the site:
+  // never counted. ?telemetry=debug still loads it there for testing.
+  var ua = navigator.userAgent || "";
+  if (/\bClaude\/\d/.test(ua) && !debug) return;
+
+  // Human or automated? Crawlers that skip JavaScript never reach this file. Browser agents
+  // (ChatGPT agent, Comet, Playwright scripts...) do: tag them rather than drop them.
+  var automated = navigator.webdriver === true ||
+    /HeadlessChrome|Puppeteer|Playwright|Selenium|PhantomJS|bot\b|crawl|spider|GPTBot|ChatGPT|OAI-SearchBot|Perplexity|Claude-|anthropic|Bytespider|CCBot/i.test(ua);
+  // People who came from an AI assistant's answer (a human click, but the AI sent them).
+  var ref = "";
+  try { ref = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : ""; } catch (e) {}
+  var aiReferrer = (ref.match(/(^|\.)(chatgpt\.com|chat\.openai\.com|perplexity\.ai|claude\.ai|gemini\.google\.com|copilot\.microsoft\.com|you\.com|phind\.com|kagi\.com|deepseek\.com|grok\.com)$/) || [])[2] || "";
 
   function scrub(ev) {
     var re = /#unlock=[\w-]*/g;
@@ -70,6 +86,12 @@
     register: function () { var p = window.posthog; p.register.apply(p, arguments); },
     setPersonProperties: function () { var p = window.posthog; p.setPersonProperties.apply(p, arguments); },
   };
+
+  ph.register({ traffic_type: automated ? "automated" : "human" });
+  if (aiReferrer) {
+    ph.register({ ai_referrer: aiReferrer });
+    ph.setPersonProperties({ last_ai_referrer: aiReferrer }, { first_ai_referrer: aiReferrer });
+  }
 
   /* Password gate of a locked case page (built by scripts/build-site.mjs) */
   if (document.getElementById("lock-form")) ph.capture("case_locked_viewed");
