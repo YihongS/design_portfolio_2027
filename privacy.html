@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy — Yihong</title>
+  <meta name="description" content="What this site measures, why, and how to opt out.">
+  <script>try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>try{var m=location.hash.match(/^#unlock=([\w-]+)$/);if(m){localStorage.setItem("site-key:yihong-portfolio-site/v1",m[1]);history.replaceState(null,"",location.pathname+location.search)}}catch(e){}</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Yihong, home"><span class="brand-mark" aria-hidden="true"></span>Yihong</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="./#work">Work</a>
+      <a href="./#ai" class="hide-sm">AI practice</a>
+      <a href="about.html">About</a>
+      <a href="#" aria-disabled="true">Résumé</a>
+    </nav>
+    <div class="nav-meta">
+      <button class="theme-btn" type="button" aria-label="Toggle theme">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="cs-hero">
+    <div class="wrap">
+      <div class="crumb mono"><span>Privacy</span></div>
+      <h1>What this site <em>measures</em>.</h1>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:72px">
+    <div class="wrap">
+      <div class="prose" style="max-width:68ch">
+        <p style="font-size:22px;line-height:1.45;color:var(--ink)">This is a personal portfolio. I measure how it is used so I can tell which work is useful and where people stop reading. Nothing is sold, shared for advertising or used to contact you.</p>
+
+        <h3>What is recorded</h3>
+        <ul>
+          <li>Pages visited, time on each page, how far you scroll and which sections you read</li>
+          <li>Clicks, and a session replay of mouse movement and scrolling (text you type is masked)</li>
+          <li>Browser, operating system, device type and screen size</li>
+          <li>IP address, and the approximate location derived from it (city level)</li>
+          <li>The referring site, and a short source code if you arrived through a link I sent</li>
+        </ul>
+
+        <h3>Who processes it</h3>
+        <ul>
+          <li>Analytics run on <a href="https://posthog.com/privacy">PostHog</a>, hosted in the US</li>
+          <li>PostHog sets a first-party cookie to connect pages within one visit</li>
+          <li>Session recordings are deleted after 30 days; other analytics within 12 months</li>
+          <li>Legal basis: legitimate interest in improving the site</li>
+        </ul>
+
+        <h3>Opting out</h3>
+        <ul>
+          <li>Browsers sending Do Not Track are not recorded</li>
+          <li>Or turn it off for this browser: <button class="optout-btn" type="button" data-optout>Stop recording my visits</button> <span class="optout-status muted" aria-live="polite"></span></li>
+          <li>To ask what was recorded or have it deleted, email me: <span class="tbd">email</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+</main>
+
+<footer class="footer" style="padding-top:120px">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><span class="mono muted">Email</span><a href="#"><span class="tbd">email</span></a></div>
+      <div><span class="mono muted">Elsewhere</span><a href="#">LinkedIn</a><a href="#">GitHub</a></div>
+      <div><span class="mono muted">Résumé</span><a href="#">PDF</a></div>
+      <div><span class="mono muted">Back</span><a href="./">All work</a></div>
+    </div>
+    <p class="footer-note muted">This site uses analytics and session replay to learn which work is useful. <a href="privacy.html" aria-current="page">Privacy and opt-out</a></p>
+  </div>
+</footer>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/telemetry.js"></script>
+<script>
+(function () {
+  var btn = document.querySelector("[data-optout]"), out = document.querySelector(".optout-status");
+  function off() { try { return localStorage.getItem("yh-notrack") === "1"; } catch (e) { return false; } }
+  function render() { btn.textContent = off() ? "Resume recording" : "Stop recording my visits"; out.textContent = off() ? "Recording is off for this browser." : ""; }
+  btn.addEventListener("click", function () {
+    try {
+      if (off()) { localStorage.removeItem("yh-notrack"); if (window.posthog && posthog.opt_in_capturing) posthog.opt_in_capturing(); }
+      else { localStorage.setItem("yh-notrack", "1"); if (window.posthog && posthog.opt_out_capturing) posthog.opt_out_capturing(); }
+    } catch (e) {}
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
