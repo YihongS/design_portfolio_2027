@@ -6,7 +6,7 @@
  * Setup: paste the project API key below. Empty key = nothing loads.
  * Never sends from localhost. Local test without a key: add ?telemetry=debug (logs to console only).
  * Owner opt-out on this browser: open any page with ?notrack (undo with ?track).
- * Claude's own browser pane never sends. Every event carries traffic_type (human | automated)
+ * The Claude and Codex apps' own browsers never send. Every event carries traffic_type (human | automated)
  * and, for visits sent from an AI assistant's answer, ai_referrer (chatgpt.com, perplexity.ai...).
  */
 (function () {
@@ -27,10 +27,10 @@
     if (localStorage.getItem("yh-notrack") === "1") { if (debug) console.info("[telemetry] owner opt-out"); return; }
   } catch (e) {}
 
-  // Claude's own browser (the desktop app's pane, UA "Claude/<ver>") is Yihong or Claude checking the site:
-  // never counted. ?telemetry=debug still loads it there for testing.
+  // The Claude and Codex desktop apps' built-in browsers (UA "Claude/<ver>", "Codex/<ver>") are Yihong
+  // or an agent checking the site: never counted. ?telemetry=debug still loads it there for testing.
   var ua = navigator.userAgent || "";
-  if (/\bClaude\/\d/.test(ua) && !debug) return;
+  if (/\b(Claude|Codex)\/\d/.test(ua) && !debug) return;
 
   // Human or automated? Crawlers that skip JavaScript never reach this file. Browser agents
   // (ChatGPT agent, Comet, Playwright scripts...) do: tag them rather than drop them.
